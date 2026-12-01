@@ -63,17 +63,25 @@ Returns: CPU's decision and proposed bid
 """
 
 class Player:
-    def __init__(self, name, hand, played_cards, score, eliminated=False):
+    def __init__(self, name, played_cards, score, eliminated=False):
         self.name = name
-        self.hand = hand
+        self.hand = []
         self.played_cards = played_cards
         self.score = score
         self.eliminated = eliminated
-    def select_card():
+    def select_card (self):
+        print(self.hand)
+        while True:
+            selection = input(f"Please choose the card number you would like to select from your hand: {self.hand}")
+            if selection in self.hand:
+                selected_card = selection
+                return selected_card
+            else: 
+                print("Please select a valid item from your hand")
+
+    def place_card(self, selected_card):
         pass
-    def place_card():
-        pass
-    def remove_card():
+    def remove_card(self, selected_card):
         pass
     
 class Card:
