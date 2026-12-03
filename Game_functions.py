@@ -4,10 +4,11 @@ import random
 class Player:
     def __init__(self, name, score, eliminated=False):
         self.name = name
-        self.hand = []
+        self.hand = ["Safe", "Safe", "Negative", "Double"]
         self.played_cards = []
         self.score = score
         self.eliminated = eliminated
+        
     def __str__(self):
         return f"Name:{self.name} Score:{self.score} Hand:{self.hand}"
     
@@ -28,7 +29,7 @@ class Player:
         #For if you fail a bid
         if len(self.hand) != 0: 
             card_lost = random.choice(self.hand)
-            self.hand.pop(card_lost)
+            self.hand.remove(card_lost)
             print(f"you lost a {card_lost} card")
         else:
             self.eliminated = True
@@ -55,4 +56,5 @@ class CPU (Player):
     def CPU_decision():
         #algorithm goes here 
         pass
-      
+
+Player1 = Player("Brian", 15)
