@@ -8,6 +8,9 @@ class Player:
         self.played_cards = []
         self.score = score
         self.eliminated = eliminated
+    def __str__(self):
+        return f"Name:{self.name} Score:{self.score} Hand:{self.hand}"
+    
     def select_card (self):
         print(self.hand)
         while True:
