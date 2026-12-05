@@ -1,18 +1,21 @@
 import random
-
+import card
 
 class Player:
-    def __init__(self, name, score, eliminated=False):
+    def __init__(self, name, score=0, eliminated=False):
         self.name = name
         self.hand = ["Safe", "Safe", "Negative", "Double"]
         self.played_cards = []
         self.score = score
+        self.round_score = 0
         self.eliminated = eliminated
         
     def __str__(self):
         return f"Name:{self.name} Score:{self.score} Hand:{self.hand}"
     
     def select_card (self):
+        #Creates an input loop where it is not finished until the player 
+        #enters a valid index for a card in their hand displayed in self.hand.
         print(self.hand)
         while True:
             try:
@@ -21,12 +24,14 @@ class Player:
                     selected_card = self.hand.pop(selection)
                     self.played_cards.append(selected_card)      
                     return selected_card 
-                
+                else:
+                    print("Please select a valid card number")
+         
             except ValueError: 
                 print ("Please enter a valid card in your hand")
-
+          
     def remove_card(self): 
-        #For if you fail a bid
+        #For if you flip a negative card
         if len(self.hand) != 0: 
             card_lost = random.choice(self.hand)
             self.hand.remove(card_lost)
@@ -35,16 +40,6 @@ class Player:
             self.eliminated = True
             print("You have been eliminated")
             
-    
-class Card:
-    def __init__(self, card_type, points, flipped=False):
-        self.card_type = card_type
-        self.points = points
-        self.flipped = flipped
-    
-    def flip_card(self):
-        self.flipped = True
-        return print(self.card_type)
         
 class CPU (Player):
     def __init__(self):
