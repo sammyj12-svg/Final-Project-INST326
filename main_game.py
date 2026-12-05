@@ -22,4 +22,6 @@ class Game:
 
 def main(User_selections):
     pass
+
+#if __name__ == "__main__":
     

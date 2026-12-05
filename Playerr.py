@@ -3,6 +3,11 @@ import card
 
 class Player:
     def __init__(self, name, score=0, eliminated=False):
+        #Represents a human player in the game.
+        #Primary Author: Sammy Joseph
+        #Techniques: optional parameters and/or keyword arguments
+
+
         self.name = name
         self.hand = ["Safe", "Safe", "Negative", "Double"]
         self.played_cards = []
@@ -11,11 +16,17 @@ class Player:
         self.eliminated = eliminated
         
     def __str__(self):
+        #Returns a string representation of player and stats. 
+        #Primary Author: Sammy Joseph 
+        #Techniques: magic methods other than __init__() 
         return f"Name:{self.name} Score:{self.score} Hand:{self.hand}"
     
     def select_card (self):
         #Creates an input loop where it is not finished until the player 
         #enters a valid index for a card in their hand displayed in self.hand.
+        #Primary Author: Sammy Joseph 
+        #Techniques:  
+
         print(self.hand)
         while True:
             try:
@@ -32,6 +43,8 @@ class Player:
           
     def remove_card(self): 
         #For if you flip a negative card
+        #Primary Author: Sammy Joseph 
+        #Techniques: f strings, 
         if len(self.hand) != 0: 
             card_lost = random.choice(self.hand)
             self.hand.remove(card_lost)
@@ -42,7 +55,9 @@ class Player:
             
         
 class CPU (Player):
+    
     def __init__(self):
+        #Techniques: super()
         super()
         
     def select_card():
