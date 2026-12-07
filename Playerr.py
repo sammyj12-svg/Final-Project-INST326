@@ -9,7 +9,7 @@ class Player:
 
 
         self.name = name
-        self.hand = ["Safe", "Safe", "Negative", "Double"]
+        self.hand = []
         self.played_cards = []
         self.score = score
         self.round_score = 0
@@ -56,15 +56,31 @@ class Player:
         
 class CPU (Player):
     
-    def __init__(self):
+    def __init__(self, name, score=0, eliminated=False):
         #Techniques: super()
-        super()
+        super().__init__(name, score, eliminated)
+   
+
         
-    def select_card():
-        pass
+    def select_card(self, round_count, other_player):
+        if round_count == 0:
+            selection = random.choice(self.hand)
+            self.hand.remove(selection)
+            self.played_cards.append(selection)      
+            return selection              
+        if round_count != 0: 
+            if self.score < other_player.score:
+                selection = random.choices(self.hand, weights=[50,50,25,75])[0]
+                self.hand.remove(selection)
+                self.played_cards.append(selection)      
+                return selection   
+            if self.score > other_player.score:
+                selection = random.choices(self.hand, weights=[50,50,75,25])[0]
+                self.hand.remove(selection)
+                self.played_cards.append(selection)      
+                return selection 
+    
     
     def CPU_decision():
         #algorithm goes here 
         pass
-
-Player1 = Player("Brian", 15)
