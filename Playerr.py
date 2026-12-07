@@ -63,6 +63,30 @@ class CPU (Player):
 
         
     def select_card(self, round_count, other_player):
+        temp_hand = []
+        for card in self.hand: 
+            if card.card_type == "Safe":
+                base_weight = 50
+                temp_hand.append (base_weight)
+            if card.card_type == "Negative":
+                base_weight = 40
+                temp_hand.append (base_weight)
+            if card.card_type == "Double":
+                base_weight = 25
+                temp_hand.append (base_weight)
+        if self.score <= other_player.score:
+            for base_weight in temp_hand:
+                if base_weight < 40:
+                    base_weight += 50
+                else:
+                    base_weight -= 15
+        if self.score > other_player.score:
+            for base_weight in temp_hand:
+                if base_weight >= 50:
+                    base_weight += 10
+                    
+
+
         if round_count == 0:
             selection = random.choice(self.hand)
             self.hand.remove(selection)
