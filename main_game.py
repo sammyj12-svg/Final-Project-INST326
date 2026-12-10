@@ -1,5 +1,6 @@
 import card
 import Playerr
+
 class Game: 
     def __init__(self, players, current_round, current_bid, winning_score):
         self.players = players
@@ -32,8 +33,25 @@ class Game:
     def check_winner():
         pass
 
-def main(User_selections):
-    pass
 
-#if __name__ == "__main__":
+def main():
+    Player1 = Playerr.Player("Brian", 0, eliminated=False)
+    CPUbro = Playerr.CPU ("CPU1", 0,eliminated=False)
+    game = Game([Player1, CPUbro], 0, 0, 15)
+    game.create_deck(Player1)
+    game.create_deck(CPUbro)
+    print(Player1.hand)
+
+    Player1.select_card()
+    CPUbro.select_card(0, Player1)
     
+    print(f"Player's current hand:{Player1.hand}")
+    print(f"CPU's current hand: {CPUbro.hand}")
+    
+    Player1.select_card()
+    CPUbro.select_card(1, Player1)
+    print(f"Player's current hand:{Player1.hand}")
+    print(f"CPU's current hand: {CPUbro.hand}")
+if __name__ == "__main__":
+    main()
+

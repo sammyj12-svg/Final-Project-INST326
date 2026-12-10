@@ -27,10 +27,9 @@ class Player:
         #Primary Author: Sammy Joseph 
         #Techniques:  
 
-        print(self.hand)
         while True:
             try:
-                selection = int(input(f"Please choose the card number you would like to play from your hand: {self.hand}"))
+                selection = int(input(f"Please choose the card number you would like to play from your hand: "))
                 if 0 <= selection < len(self.hand):
                     selected_card = self.hand.pop(selection)
                     self.played_cards.append(selected_card)      
@@ -82,8 +81,10 @@ class CPU (Player):
                     base_weight -= 15
         if self.score > other_player.score:
             for base_weight in temp_hand:
-                if base_weight >= 50:
+                if base_weight == 40:
                     base_weight += 10
+                if base_weight < 40:
+                    base_weight -= 15
                     
 
 
@@ -93,13 +94,13 @@ class CPU (Player):
             self.played_cards.append(selection)      
             return selection              
         if round_count != 0: 
-            if self.score < other_player.score:
-                selection = random.choices(self.hand, weights=[50,50,25,75])[0]
+            if self.score <= other_player.score:
+                selection = random.choice(self.hand) #weights=[50,50,25,75])[0]
                 self.hand.remove(selection)
                 self.played_cards.append(selection)      
                 return selection   
             if self.score > other_player.score:
-                selection = random.choices(self.hand, weights=[50,50,75,25])[0]
+                selection = random.choice(self.hand) #weights=[50,50,75,25])[0]
                 self.hand.remove(selection)
                 self.played_cards.append(selection)      
                 return selection 

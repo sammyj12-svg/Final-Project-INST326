@@ -6,7 +6,9 @@ class Card:
         self.card_type = card_type
         self.points = points
         self.flipped = flipped
-    
+    def __repr__(self):
+        return self.card_type
+
     def flip_card(self):
         #Primary Author: Sammy Joseph 
         self.flipped = True
