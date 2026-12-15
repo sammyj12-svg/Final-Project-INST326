@@ -1,5 +1,7 @@
 import card
 import Playerr
+import bidding
+import wagering
 
 class Game: 
     def __init__(self, players, current_round, current_bid, winning_score):
@@ -18,13 +20,12 @@ class Game:
     def distribute_cards():
         #Primary author: Not Sammy
         pass
-    def place_bid():
-        #Primary author: Not Sammy
-        pass
-    def place_wager():
-        #Primary author: Not Sammy
-
-        pass
+    def place_bid(self, bidding, player, amount):
+        # Primary author: Patrick Conron
+        return bidding.place_bid(player, amount)
+    def place_wager(self, amount, cards_on_table):
+        # Primary author: Patrick Conron
+        return wagering.place_wager(amount, cards_on_table)
     def calculate_score():
         #Primary author: Not Sammy
         pass
