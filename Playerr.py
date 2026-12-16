@@ -59,8 +59,12 @@ class CPU (Player):
     def __init__(self, name, score=0, eliminated=False):
         #Techniques: super()
         super().__init__(name, score, eliminated)
-   
+        self.bid_probability = 0
 
+    def __str__(self):
+        return self.bid_probability
+
+        
         
     def select_card(self, round_count, other_player):
         weights = self.CPU_decision(other_player, round_count)
@@ -70,22 +74,31 @@ class CPU (Player):
 
         return selection
     def CPU_bidding_decision(self, bidding, cards_on_table, other_player):
+        print("CPU active:", self in bidding.active)
+        
+        next_player = bidding.next_player()
+
+        if next_player is not None:
+            print("Next player:", next_player.name)
+        else:
+           print("No active players")        
+        if self is not bidding.next_player():
+            return
         if self not in bidding.active:
             return
 
-        if self == bidding.high_bidder:
-            return
+        
 
         valid_bids = bidding.valid_bids()
 
         if len(valid_bids) == 0:
-            bidding.pass_turn(self)
+            if self != bidding.high_bidder:
+                bidding.pass_turn(self)
             return
 
         decision_help = self.score - other_player.score
 
         bid_probability = 30
-        bid_probability = max(1, min(bid_probability, 100))
 
         # adjusting based on the score
         if decision_help < 0:
@@ -93,17 +106,23 @@ class CPU (Player):
         elif decision_help > 0:
             bid_probability -= 15
 
-        # adjusting based on cards on table
-        bid_probability -= cards_on_table * 5
+        bid_probability += len(cards_on_table) * 5
+        bid_probability = max(1, min(bid_probability, 60))
+
+        self.bid_probability += bid_probability
 
         # making the final decision
-        decision = random.randint(1, 100)
+        decision = random.randint(1, 60)
 
         if decision <= bid_probability:
             amount = random.choice(valid_bids)
             bidding.place_bid(self, amount)
+            return True
         else:
-            bidding.pass_turn(self)        
+            if self != bidding.high_bidder:
+                bidding.pass_turn(self)
+        return False
+       
     def place_wager(self, cards_on_table):
         wager_amount = random.randint(0,cards_on_table)
           

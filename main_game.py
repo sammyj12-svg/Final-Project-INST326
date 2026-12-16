@@ -35,8 +35,50 @@ class Game:
         pass
     def check_winner():
         pass
-    #def turn():
-        #print (f"{Player1.name}'s hand: {Player1.hand}")
+    #THE selecting phase during the game
+    def selecting_phase(self, player, cpu):
+        cards_on_table = []
+        continue_turn = True
+        
+        while continue_turn: 
+            #printing each player's hand 
+            print (f"{player.name}'s hand: {player.hand}")
+            print (f"{cpu.name}'s hand: {cpu.hand}") #Temporary
+
+            #player gonna select and play a card
+            selected_card = player.select_card()
+            cards_on_table.append(selected_card)
+
+            #cpu gonna select and play a card
+            selected_card = cpu.select_card(self.current_round, player)
+            cards_on_table.append(selected_card)
+            
+            #bidding object and option are created
+            bid = bidding.Bidding([player, cpu], len(cards_on_table))
+            bid_active = input("Would you like to bid?: Y or N ")
+            
+            #if the player wants to bid we get out of the loop
+            if bid_active.upper() == "Y":
+                continue_turn = False
+            #if the player does not want to bid it passes their turn and asks the CPU
+            elif bid_active.upper() == "N":
+                bid.pass_turn(player)
+                cpu.CPU_bidding_decision(bid, cards_on_table, player)
+                print(f"{cpu.bid_probability}")
+                if cpu.CPU_bidding_decision(bid, cards_on_table, player) == True:
+                    continue_turn = False
+                    print("THE CPU HAS DECIDED TO BID") #TEMP
+                else: 
+                    continue
+
+
+
+        
+        
+
+        
+
+        
 
 
 
@@ -45,20 +87,15 @@ def main():
     Player1 = Playerr.Player(player_name, 0, eliminated=False)
     CPUbro = Playerr.CPU ("CPU1", 0,eliminated=False)
     game = Game([Player1, CPUbro], 0, 0, 15)
+
     game.create_deck(Player1)
     game.create_deck(CPUbro)
-    print (f"{Player1.name}'s hand: {Player1.hand}")
-
-    Player1.select_card()
-    CPUbro.select_card(0, Player1)
+    game.selecting_phase(Player1, CPUbro)
+    game.current_round += 1
     
-    print (f"{Player1.name}'s hand: {Player1.hand}")
-    print(f"CPU's current hand: {CPUbro.hand}")
     
-    Player1.select_card()
-    CPUbro.select_card(1, Player1)
-    print (f"{Player1.name}'s hand: {Player1.hand}")
-    print(f"CPU's current hand: {CPUbro.hand}")
+    
+   
 if __name__ == "__main__":
     main()
 
