@@ -2,6 +2,7 @@ import card
 import Playerr
 import bidding
 import wagering
+import scoring
 
 class Game: 
     def __init__(self, players, current_round, current_bid, winning_score):
@@ -28,17 +29,45 @@ class Game:
     def place_wager(self, amount, cards_on_table):
         # Primary author: Patrick Conron
         return wagering.place_wager(amount, cards_on_table)
-    def calculate_score():
-        #Primary author: Not Sammy
-        pass
-    def pass_turn():
-        pass
-    def check_winner():
-        pass
-    #def turn():
-        #print (f"{Player1.name}'s hand: {Player1.hand}")
+    
+    def calculate_score(self, player, wager, outcome):
+        """Update the player's score after a challenge."""
+        if player not in self.players:
+            raise ValueError("Player is not in the game")
 
+        if outcome not in ["success", "negative", "short"]:
+            raise ValueError("Invalid challenge outcome")
 
+        if wager <= 0:
+            raise ValueError("Wager must be positive")
+
+        wagering.resolve_wager(player, wager, outcome)
+        return player.score
+
+    def pass_turn(self, bidding, player):
+        """Allow a player to pass during bidding."""
+        bidding.pass_turn(player)
+        self.current_bid = bidding.current_bid
+
+        if bidding.is_finished():
+            return None
+
+        return bidding.next_player()
+
+    def check_winner(self):
+        """Determine whether a player has won the game."""
+        active_players = []
+
+        for player in self.players:
+            if not player.eliminated:
+                active_players.append(player)
+
+        if len(active_players) == 1:
+            return active_players[0]
+
+        return scoring.check_winner(
+            active_players, self.winning_score
+        )
 
 def main(): 
     player_name = input("Please type your name for the round:")
