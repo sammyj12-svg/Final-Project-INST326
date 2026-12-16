@@ -1,5 +1,6 @@
 import random
 import card
+import wagering
 
 class Player:
     def __init__(self, name, score=0, eliminated=False):
@@ -62,50 +63,84 @@ class CPU (Player):
 
         
     def select_card(self, round_count, other_player):
-        temp_hand = []
-        for card in self.hand: 
-            if card.card_type == "Safe":
-                base_weight = 50
-                temp_hand.append (base_weight)
-            if card.card_type == "Negative":
-                base_weight = 40
-                temp_hand.append (base_weight)
-            if card.card_type == "Double":
-                base_weight = 25
-                temp_hand.append (base_weight)
-        if self.score <= other_player.score:
-            for base_weight in temp_hand:
-                if base_weight < 40:
-                    base_weight += 50
-                else:
-                    base_weight -= 15
-        if self.score > other_player.score:
-            for base_weight in temp_hand:
-                if base_weight == 40:
-                    base_weight += 10
-                if base_weight < 40:
-                    base_weight -= 15
-                    
+        weights = self.CPU_decision(other_player, round_count)
+        selection = random.choices(self.hand, weights=weights, k=1)[0]
+        self.hand.remove(selection)
+        self.played_cards.append(selection)
 
+        return selection
+    def CPU_bidding_decision(self, bidding, cards_on_table, other_player):
+        if self not in bidding.active:
+            return
 
-        if round_count == 0:
-            selection = random.choice(self.hand)
-            self.hand.remove(selection)
-            self.played_cards.append(selection)      
-            return selection              
-        if round_count != 0: 
-            if self.score <= other_player.score:
-                selection = random.choice(self.hand) #weights=[50,50,25,75])[0]
-                self.hand.remove(selection)
-                self.played_cards.append(selection)      
-                return selection   
-            if self.score > other_player.score:
-                selection = random.choice(self.hand) #weights=[50,50,75,25])[0]
-                self.hand.remove(selection)
-                self.played_cards.append(selection)      
-                return selection 
+        if self == bidding.high_bidder:
+            return
+
+        valid_bids = bidding.valid_bids()
+
+        if len(valid_bids) == 0:
+            bidding.pass_turn(self)
+            return
+
+        decision_help = self.score - other_player.score
+
+        bid_probability = 30
+        bid_probability = max(1, min(bid_probability, 100))
+
+        # adjusting based on the score
+        if decision_help < 0:
+            bid_probability += 25
+        elif decision_help > 0:
+            bid_probability -= 15
+
+        # adjusting based on cards on table
+        bid_probability -= cards_on_table * 5
+
+        # making the final decision
+        decision = random.randint(1, 100)
+
+        if decision <= bid_probability:
+            amount = random.choice(valid_bids)
+            bidding.place_bid(self, amount)
+        else:
+            bidding.pass_turn(self)        
+    def place_wager(self, cards_on_table):
+        wager_amount = random.randint(0,cards_on_table)
+          
+        return wagering.place_wager(wager_amount, cards_on_table)
+        
+    
+
+       
     
     
-    def CPU_decision():
+    def CPU_decision(self, other_player, round_count):
         #algorithm goes here 
-        pass
+        weights = []
+        for card in self.hand: 
+            if round_count == 0:
+                
+                if card.card_type == "Safe":
+                    weight = 50
+                elif card.card_type == "Negative":
+                    weight = 40
+                elif card.card_type == "Double":
+                    weight = 25
+            if round_count != 0:
+                if self.score <= other_player.score:
+                    if card.card_type == "Safe":
+                        weight = 60
+                    elif card.card_type == "Negative":
+                        weight = 15
+                    elif card.card_type == "Double":
+                        weight = 70             
+                if self.score > other_player.score:
+                    if card.card_type == "Safe":
+                        weight = 40
+                    elif card.card_type == "Negative":
+                        weight = 75
+                    elif card.card_type == "Double":
+                        weight = 15
+            weights.append(weight)
+        return weights
+
