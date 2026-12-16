@@ -61,8 +61,7 @@ class CPU (Player):
         super().__init__(name, score, eliminated)
         self.bid_probability = 0
 
-    def __str__(self):
-        return self.bid_probability
+
 
         
         
@@ -73,55 +72,66 @@ class CPU (Player):
         self.played_cards.append(selection)
 
         return selection
-    def CPU_bidding_decision(self, bidding, cards_on_table, other_player):
-        print("CPU active:", self in bidding.active)
-        
-        next_player = bidding.next_player()
+    def CPU_bidding_decision(self, bidding, cards_on_table, other_player, selecting=False):
 
-        if next_player is not None:
-            print("Next player:", next_player.name)
-        else:
-           print("No active players")        
-        if self is not bidding.next_player():
-            return
-        if self not in bidding.active:
-            return
-
-        
-
-        valid_bids = bidding.valid_bids()
-
-        if len(valid_bids) == 0:
-            if self != bidding.high_bidder:
-                bidding.pass_turn(self)
-            return
-
+        # Calculate bidding probability
         decision_help = self.score - other_player.score
 
         bid_probability = 30
 
-        # adjusting based on the score
+        # Adjusting based on the score
         if decision_help < 0:
             bid_probability += 25
         elif decision_help > 0:
             bid_probability -= 15
 
         bid_probability += len(cards_on_table) * 5
-        bid_probability = max(1, min(bid_probability, 60))
+        bid_probability = max(1, min(bid_probability, 100))
 
-        self.bid_probability += bid_probability
+        self.bid_probability = bid_probability
 
-        # making the final decision
-        decision = random.randint(1, 60)
+        # Making the final decision
+        decision = random.randint(1, 100)
+
+        # SELECTING PHASE
+        if selecting:
+            return decision <= bid_probability
+
+        # BIDDING PHASE
+        print("CPU active:", self in bidding.active)
+
+        next_player = bidding.next_player()
+
+        if next_player is not None:
+            print("Next player:", next_player.name)
+        else:
+            print("No active players")
+
+        if self not in bidding.active:
+            return False
+
+        if self is not bidding.next_player():
+            return False
+
+        valid_bids = bidding.valid_bids()
+
+        if len(valid_bids) == 0:
+            if self != bidding.high_bidder:
+                bidding.pass_turn(self)
+            return False
 
         if decision <= bid_probability:
             amount = random.choice(valid_bids)
-            bidding.place_bid(self, amount)
+            final_bid = bidding.place_bid(self, amount)
+            print(f"Bid: {final_bid}")
             return True
+
         else:
             if self != bidding.high_bidder:
                 bidding.pass_turn(self)
-        return False
+
+            return False
+        
        
     def place_wager(self, cards_on_table):
         wager_amount = random.randint(0,cards_on_table)

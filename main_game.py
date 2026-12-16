@@ -38,7 +38,9 @@ class Game:
     #THE selecting phase during the game
     def selecting_phase(self, player, cpu):
         cards_on_table = []
+
         continue_turn = True
+
         
         while continue_turn: 
             #printing each player's hand 
@@ -54,22 +56,38 @@ class Game:
             cards_on_table.append(selected_card)
             
             #bidding object and option are created
-            bid = bidding.Bidding([player, cpu], len(cards_on_table))
             bid_active = input("Would you like to bid?: Y or N ")
             
             #if the player wants to bid we get out of the loop
             if bid_active.upper() == "Y":
                 continue_turn = False
+                #print(f"Valid bids: {bid.valid_bids()}")
+ 
+                #amount = int(input("How many Safe cards do you think you can reveal?: "))
+
+                #bid.place_bid(player, amount)
+                
             #if the player does not want to bid it passes their turn and asks the CPU
             elif bid_active.upper() == "N":
-                bid.pass_turn(player)
-                cpu.CPU_bidding_decision(bid, cards_on_table, player)
-                print(f"{cpu.bid_probability}")
-                if cpu.CPU_bidding_decision(bid, cards_on_table, player) == True:
-                    continue_turn = False
+                #bid.pass_turn(player)
+                cpu_decision = cpu.CPU_bidding_decision(None, cards_on_table, player, selecting=True)
+                #print(f"Bid_prob: {cpu.bid_probability}%")
+                if cpu_decision:
                     print("THE CPU HAS DECIDED TO BID") #TEMP
-                else: 
-                    continue
+                    continue_turn = False
+            else:
+                print("Please enter Y or N.")
+
+                    
+                
+        bid = bidding.Bidding([player, cpu], len(cards_on_table))
+        return cards_on_table, bid
+
+    #the bidding phase during the game
+    #def bidding_phase(self, player, cpu, bid, cards_on_table):
+        
+
+            
 
 
 
@@ -83,7 +101,7 @@ class Game:
 
 
 def main(): 
-    player_name = input("Please type your name for the round:")
+    player_name = input("Please type your name for the round: ")
     Player1 = Playerr.Player(player_name, 0, eliminated=False)
     CPUbro = Playerr.CPU ("CPU1", 0,eliminated=False)
     game = Game([Player1, CPUbro], 0, 0, 15)
