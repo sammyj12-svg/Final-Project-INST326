@@ -84,8 +84,39 @@ class Game:
         return cards_on_table, bid
 
     #the bidding phase during the game
-    #def bidding_phase(self, player, cpu, bid, cards_on_table):
-        
+    def bidding_phase(self, player, cpu, bid, cards_on_table):
+        while not bid.is_finished():
+            current_player = bid.next_player()
+            if current_player is None:
+                break
+            if current_player == player:
+                print(f"Valid bids: {bid.valid_bids()}")
+                bid_active = input("Would you like to bid?: Y or N ")
+                if bid_active.upper() == "Y":
+                    amount = int(input("How many safecards?"))
+                    try:
+                        bid.place_bid(player, amount)
+                        print(f"{player.name} bid {amount}")
+
+                    except bidding.BiddingError as error:
+                        print(error)
+                elif bid_active.upper() == "N":
+                    try:
+                        bid.pass_turn(player)
+                        print(f"{player.name} passed.")
+
+                    except bidding.BiddingError as error:
+                        print(error)
+            elif current_player == cpu:
+
+                cpu_decision = cpu.CPU_bidding_decision(
+                    bid, cards_on_table, player
+                )
+
+                if cpu_decision:
+                    print(f"CPU bid {bid.current_bid}")
+                else:
+                    print("CPU passed.")
 
             
 
