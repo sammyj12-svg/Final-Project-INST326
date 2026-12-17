@@ -43,13 +43,20 @@ def reveal_cards(cards, bid):
     return "short"
 
 
-def resolve_wager(player, wager, outcome):
+def doubles_revealed(cards):
+    # Counts the Double cards face up after a reveal. Pass only the cards for this reveal.
+    # Primary Author: Patrick Conron
+    return sum(1 for card in cards if card.flipped and card.card_type.lower() == "double")
+
+
+def resolve_wager(player, wager, outcome, doubles=0):
     # Updates the player's score (and hand, on a negative reveal) for the outcome.
     # Returns the points gained or lost.
     # Primary Author: Patrick Conron
     if outcome == "success":
-        player.score += wager
-        return wager
+        gain = wager * 2 ** doubles
+        player.score += gain
+        return gain
     if outcome == "negative":
         player.score -= wager
         player.remove_card()

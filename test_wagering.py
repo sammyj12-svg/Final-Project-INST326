@@ -6,7 +6,7 @@ import unittest
 
 from card import Card
 from Playerr import Player
-from wagering import WagerError, place_wager, reveal_cards, resolve_wager, valid_wagers
+from wagering import WagerError, doubles_revealed, place_wager, reveal_cards, resolve_wager, valid_wagers
 
 
 class TestWagering(unittest.TestCase):
@@ -55,6 +55,31 @@ class TestWagering(unittest.TestCase):
         self.assertEqual(resolve_wager(player, 3, "negative"), -3)
         self.assertEqual(player.score, 2)
         self.assertEqual(len(player.hand), 1)
+
+    def test_double_card_counts_as_revealed_double(self):
+        cards = [Card("Double", 2), Card("Safe", 1), Card("Safe", 1)]
+        self.assertEqual(reveal_cards(cards, 2), "success")
+        self.assertEqual(doubles_revealed(cards), 1)
+
+    def test_double_cards_not_revealed_are_not_counted(self):
+        cards = [Card("Safe", 1), Card("Safe", 1), Card("Double", 2)]
+        self.assertEqual(reveal_cards(cards, 2), "success")
+        self.assertEqual(doubles_revealed(cards), 0)
+
+    def test_success_with_one_double_doubles_the_gain(self):
+        player = Player("Alice", score=5)
+        self.assertEqual(resolve_wager(player, 3, "success", doubles=1), 6)
+        self.assertEqual(player.score, 11)
+
+    def test_success_with_two_doubles_quadruples_the_gain(self):
+        player = Player("Alice", score=5)
+        self.assertEqual(resolve_wager(player, 3, "success", doubles=2), 12)
+        self.assertEqual(player.score, 17)
+
+    def test_doubles_do_not_change_a_short_loss(self):
+        player = Player("Alice", score=5)
+        self.assertEqual(resolve_wager(player, 3, "short", doubles=1), -3)
+        self.assertEqual(player.score, 2)
 
 
 if __name__ == "__main__":
