@@ -1,12 +1,15 @@
+
 import card
 import Playerr
 import bidding
 import wagering
+import scoring
 
-class Game: 
+
+class Game:
     def __init__(self, players, current_round, current_bid, winning_score):
         self.players = players
-        self.current_round =current_round
+        self.current_round = current_round
         self.current_bid = current_bid
         self.winning_score = winning_score
 
@@ -16,58 +19,91 @@ class Game:
             card.Card("Safe", 1, flipped=False),
             card.Card("Negative", 0, flipped=False),
             card.Card("Double", 2, flipped=False)
-
         ]
+
     def distribute_cards():
-        #Primary author: Not Sammy
+        # Primary author: Not Sammy
         pass
+
     def place_bid(self, bidding, player, amount):
         # Primary author: Patrick Conron
-
         return bidding.place_bid(player, amount)
+
     def place_wager(self, amount, cards_on_table):
         # Primary author: Patrick Conron
         return wagering.place_wager(amount, cards_on_table)
-    def calculate_score():
-        #Primary author: Not Sammy
-        pass
-    def pass_turn():
-        pass
-    def check_winner():
-        pass
-    #THE selecting phase during the game
+
+    def calculate_score(self, player, wager, outcome):
+        """Update the player's score after a challenge."""
+        if player not in self.players:
+            raise ValueError("Player is not in the game")
+
+        if outcome not in ["success", "negative", "short"]:
+            raise ValueError("Invalid challenge outcome")
+
+        if wager <= 0:
+            raise ValueError("Wager must be positive")
+
+        wagering.resolve_wager(player, wager, outcome)
+        return player.score
+
+    def pass_turn(self, bidding, player):
+        """Allow a player to pass during bidding."""
+        bidding.pass_turn(player)
+        self.current_bid = bidding.current_bid
+
+        if bidding.is_finished():
+            return None
+
+        return bidding.next_player()
+
+    def check_winner(self):
+        """Determine whether a player has won the game."""
+        active_players = []
+
+        for player in self.players:
+            if not player.eliminated:
+                active_players.append(player)
+
+        if len(active_players) == 1:
+            return active_players[0]
+
+        return scoring.check_winner(
+            active_players, self.winning_score
+        )
+
+    # THE selecting phase during the game
     def selecting_phase(self, player, cpu):
         cards_on_table = []
 
         continue_turn = True
 
-        
-        while continue_turn: 
-            #printing each player's hand 
-            print (f"{player.name}'s hand: {player.hand}")
-            print (f"{cpu.name}'s hand: {cpu.hand}") #Temporary
+        while continue_turn:
+            # printing each player's hand
+            print(f"{player.name}'s hand: {player.hand}")
+            print(f"{cpu.name}'s hand: {cpu.hand}") #Temporary
 
-            #player gonna select and play a card
+            # player gonna select and play a card
             selected_card = player.select_card()
             cards_on_table.append(selected_card)
 
-            #cpu gonna select and play a card
+            # cpu gonna select and play a card
             selected_card = cpu.select_card(self.current_round, player)
             cards_on_table.append(selected_card)
-            
-            #bidding object and option are created
+
+            # bidding object and option are created
             bid_active = input("Would you like to bid?: Y or N ")
-            
-            #if the player wants to bid we get out of the loop
+
+            # if the player wants to bid we get out of the loop
             if bid_active.upper() == "Y":
                 continue_turn = False
                 #print(f"Valid bids: {bid.valid_bids()}")
- 
+
                 #amount = int(input("How many Safe cards do you think you can reveal?: "))
 
                 #bid.place_bid(player, amount)
-                
-            #if the player does not want to bid it passes their turn and asks the CPU
+
+            # if the player does not want to bid it passes their turn and asks the CPU
             elif bid_active.upper() == "N":
                 #bid.pass_turn(player)
                 cpu_decision = cpu.CPU_bidding_decision(None, cards_on_table, player, selecting=True)
@@ -78,42 +114,24 @@ class Game:
             else:
                 print("Please enter Y or N.")
 
-                    
-                
         bid = bidding.Bidding([player, cpu], len(cards_on_table))
         return cards_on_table, bid
 
-    #the bidding phase during the game
+    # the bidding phase during the game
     #def bidding_phase(self, player, cpu, bid, cards_on_table):
-        
-
-            
 
 
-
-        
-        
-
-        
-
-        
-
-
-
-def main(): 
+def main():
     player_name = input("Please type your name for the round: ")
     Player1 = Playerr.Player(player_name, 0, eliminated=False)
-    CPUbro = Playerr.CPU ("CPU1", 0,eliminated=False)
+    CPUbro = Playerr.CPU("CPU1", 0, eliminated=False)
     game = Game([Player1, CPUbro], 0, 0, 15)
 
     game.create_deck(Player1)
     game.create_deck(CPUbro)
     game.selecting_phase(Player1, CPUbro)
     game.current_round += 1
-    
-    
-    
-   
+
+
 if __name__ == "__main__":
     main()
-
