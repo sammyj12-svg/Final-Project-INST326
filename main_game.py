@@ -58,13 +58,12 @@ class Game:
 
         return bidding.next_player()
 
-    def check_winner(self):
-        """Determine whether a player has won the game."""
-        active_players = []
-
-        for player in self.players:
-            if not player.eliminated:
-                active_players.append(player)
+     def check_winner(self):
+        """Determine whether a player has won the game.
+        Primary author: Thomas Chu
+        Required technique: 8 - List comprehension
+        """
+        active_players = [player for player in self.players if not player.eliminated]
 
         if len(active_players) == 1:
             return active_players[0]
