@@ -84,6 +84,52 @@ python3 -m pytest
 
 ### Automated Test Inventory
 
+**test_bidding.py**
+- `test_valid_bids_are_limited_by_cards_on_table`: Checks that bids are limited by the number of cards on the table.
+- `test_bid_within_range_is_accepted`: Checks that a valid bid is accepted.
+- `test_bid_above_cards_on_table_is_rejected`: Checks that a bid exceeding the number of cards is rejected.
+- `test_bid_must_beat_current_bid`: Checks that a new bid must be higher than the current bid.
+- `test_out_of_turn_bid_is_rejected`: Checks that players cannot bid out of turn.
+- `test_passed_player_is_removed_and_skipped`: Checks that players who pass are removed from active bidding.
+- `test_high_bidder_cannot_pass`: Checks that the highest bidder cannot pass.
+- `test_last_bidder_wins_when_others_pass`: Checks that the remaining bidder wins when everyone else passes.
+- `test_everyone_passing_means_no_winner`: Checks that there is no bidding winner if everyone passes.
+
+**test_game_methods.py**
+- `test_calculate_score_success`: Checks that a successful challenge increases the player's score.
+- `test_calculate_score_failure`: Checks that an unsuccessful challenge decreases the player's score.
+- `test_calculate_score_invalid_wager`: Checks that a wager of zero raises an error.
+- `test_pass_turn`: Checks that a player is removed from active bidding and the turn moves to the next player.
+- `test_check_winner_target_score`: Checks that a player reaching 15 points wins.
+- `test_check_winner_no_winner`: Checks that there is no winner when both active players are below 15 points.
+- `test_check_winner_elimination`: Checks that the last remaining active player wins.
+
+**test_place_card.py**
+- `test_each_player_can_place_all_cards`: Tests whether players can place all cards from their hands.
+- `test_card_moves_from_hand_to_table`: Tests whether a selected card moves from the player's hand to their played cards.
+- `test_placing_card_not_in_hand_raises`: Tests whether placing a card that is not in the player's hand raises an error.
+- `test_cpu_override_uses_super`: Tests the CPU's card placement behavior.
+
+**test_scoring.py**
+- `test_calculate_score_maps_names_to_scores`: Checks that player names are correctly mapped to their scores.
+- `test_no_winner_below_target`: Checks that there is no winner when players are below the target score.
+- `test_player_reaching_target_wins`: Checks that a player reaching the target score wins.
+- `test_higher_score_wins_when_both_reach_target`: Checks that the player with the higher score wins when both reach the target.
+- `test_tie_at_top_has_no_winner`: Checks that a tie at the highest qualifying score returns no winner.
+- `test_eliminated_player_cannot_win`: Checks that eliminated players cannot win.
+
+**test_wagering.py**
+- `test_valid_wagers_capped_by_cards_on_table`: Checks that wagers are limited by the number of cards on the table.
+- `test_wager_in_range_is_accepted`: Checks that a valid wager is accepted.
+- `test_wager_above_cards_on_table_is_rejected`: Checks that a wager exceeding the allowed amount is rejected.
+- `test_zero_wager_is_rejected`: Checks that a wager of zero is rejected.
+- `test_reveal_succeeds_with_enough_safe_cards`: Checks that revealing enough Safe cards results in success.
+- `test_reveal_hits_negative_first`: Checks that revealing a Negative card results in failure.
+- `test_reveal_runs_out_of_cards`: Checks that revealing too few Safe cards results in an unsuccessful challenge.
+- `test_success_adds_wager_to_score`: Checks that a successful challenge adds the wager amount to the player's score.
+- `test_short_reveal_subtracts_wager_and_keeps_cards`: Checks that an unsuccessful challenge subtracts points without removing a card.
+- `test_negative_reveal_subtracts_wager_and_removes_a_card`: Checks that revealing a Negative card subtracts points and removes a card.
+
 
 ### Current Testing Results
 
@@ -97,6 +143,20 @@ python3 -m pytest
 | **Total** | **32** | **4** |
 
 ### Manual Testing
+
+**Manual Test 1: Valid Card Selection**
+
+- Input: Entered Thomas as the player name, selected card index 0, and entered N when asked to bid.
+- Expected result: The game accepts the card selection and allows the CPU to make a bidding decision.
+- Actual result: The game accepted the card selection and output was "THE CPU HAS DECIDED TO BID."
+- Status: Passed for card selection and CPU bidding decision. The game ended before the full bidding phase.
+
+**Manual Test 2: Invalid Card Selection**
+
+- Input: Entered Thomas as the player name and selected card index 9.
+- Expected result: The game rejects the invalid card number and asks the player to select another card.
+- Actual result: The game displayed "Please select a valid card number" and asked the player to choose another card.
+- Status: Passed.
 
 
 ### Known Test Failures
