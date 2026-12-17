@@ -25,6 +25,7 @@ We decided to introduce our own version for this game and have rules/systems suc
 - contributions.csv: Documents each group member's contributions.
 - __pycache__/: Stores automatically generated Python bytecode.
 - .DS_Store: Stores automatically generated macOS metadata.
+- test_cpu_decision.py: Tests the CPU's card selection decision-making algorithm.
 
 ## Running the Program
 
@@ -94,6 +95,8 @@ python3 -m pytest
 - `test_high_bidder_cannot_pass`: Checks that the highest bidder cannot pass.
 - `test_last_bidder_wins_when_others_pass`: Checks that the remaining bidder wins when everyone else passes.
 - `test_everyone_passing_means_no_winner`: Checks that there is no bidding winner if everyone passes.
+- `test_cpu_ahead`: Checks the CPU's card weights when its score is higher than the player's score.
+- `test_cpu_tied`: Checks the CPU's card weights when both players have equal scores.
 
 **test_game_methods.py**
 - `test_calculate_score_success`: Checks that a successful challenge increases the player's score.
@@ -136,11 +139,12 @@ python3 -m pytest
 | Test File | Passed | Failed |
 |---|---:|---:|
 | test_bidding.py | 9 | 0 |
+| test_cpu_decision.py | 2 | 0 |
 | test_game_methods.py | 7 | 0 |
 | test_place_card.py | 0 | 4 |
 | test_scoring.py | 6 | 0 |
 | test_wagering.py | 10 | 0 |
-| **Total** | **32** | **4** |
+| **Total** | **34** | **4** |
 
 ### Manual Testing
 
