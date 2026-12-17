@@ -78,7 +78,7 @@ class Game:
 
         continue_turn = True
 
-        while continue_turn:
+        while continue_turn == True:
             # printing each player's hand
             print(f"{player.name}'s hand: {player.hand}")
             print(f"{cpu.name}'s hand: {cpu.hand}") #Temporary
@@ -151,6 +151,16 @@ class Game:
                     print(f"CPU bid {bid.current_bid}")
                 else:
                     print("CPU passed.")
+        winner = bid.winner()
+
+        if winner is not None:
+            print(f"{winner.name} won the bidding!")
+            return winner
+
+        else:
+            print("Nobody placed a bid.")
+            return None
+                
 
             
 
@@ -163,8 +173,8 @@ def main():
 
     game.create_deck(Player1)
     game.create_deck(CPUbro)
-    game.selecting_phase(Player1, CPUbro)
-    game.current_round += 1
+    cards_on_table, bid = game.selecting_phase(Player1, CPUbro)
+    winner = game.bidding_phase(Player1, CPUbro, bid, cards_on_table)
 
 
 if __name__ == "__main__":

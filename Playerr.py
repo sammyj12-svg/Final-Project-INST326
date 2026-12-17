@@ -134,7 +134,7 @@ class CPU (Player):
         
        
     def place_wager(self, cards_on_table):
-        wager_amount = random.randint(0,cards_on_table)
+        wager_amount = random.randint(1,cards_on_table)
           
         return wagering.place_wager(wager_amount, cards_on_table)
         
