@@ -21,9 +21,6 @@ class Game:
             card.Card("Double", 2, flipped=False)
         ]
 
-    def distribute_cards():
-        # Primary author: Not Sammy
-        pass
 
     def place_bid(self, bidding, player, amount):
         # Primary author: Patrick Conron
@@ -127,8 +124,8 @@ class Game:
                 print(f"Valid bids: {bid.valid_bids()}")
                 bid_active = input("Would you like to bid?: Y or N ")
                 if bid_active.upper() == "Y":
-                    amount = int(input("How many safecards?"))
                     try:
+                        amount = int(input("How many safecards?"))
                         bid.place_bid(player, amount)
                         print(f"{player.name} bid {amount}")
 
@@ -160,6 +157,27 @@ class Game:
         else:
             print("Nobody placed a bid.")
             return None
+    def wagering_phase(self, player, cpu, bid, cards_on_table, winner):
+
+        # Check whether anyone won the bidding
+        if winner is None:
+            print("No wagering phase.")
+            return None
+
+        # Determine how many points the winner wants to wager
+        if winner == player:
+            while True:
+                try:
+                    print(f"Valid wagers: {wagering.valid_wagers(len(cards_on_table))}")
+                    amount = int(input("How many points would you like to wager?: "))
+
+                    wager = wagering.place_wager(amount, len(cards_on_table))
+                    break
+
+                except ValueError as error:
+                    print(error)
+
+        
                 
 
             
@@ -175,7 +193,7 @@ def main():
     game.create_deck(CPUbro)
     cards_on_table, bid = game.selecting_phase(Player1, CPUbro)
     winner = game.bidding_phase(Player1, CPUbro, bid, cards_on_table)
-
-
+    game.wagering_phase(Player1, CPUbro, bid, cards_on_table, winner)
+    game.check_winner()
 if __name__ == "__main__":
     main()
