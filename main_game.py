@@ -94,17 +94,11 @@ class Game:
             # if the player wants to bid we get out of the loop
             if bid_active.upper() == "Y":
                 continue_turn = False
-                #print(f"Valid bids: {bid.valid_bids()}")
 
-                #amount = int(input("How many Safe cards do you think you can reveal?: "))
-
-                #bid.place_bid(player, amount)
 
             # if the player does not want to bid it passes their turn and asks the CPU
             elif bid_active.upper() == "N":
-                #bid.pass_turn(player)
                 cpu_decision = cpu.CPU_bidding_decision(None, cards_on_table, player, selecting=True)
-                #print(f"Bid_prob: {cpu.bid_probability}%")
                 if cpu_decision:
                     print("THE CPU HAS DECIDED TO BID") #TEMP
                     continue_turn = False
@@ -159,12 +153,11 @@ class Game:
             return None
     def wagering_phase(self, player, cpu, bid, cards_on_table, winner):
 
-        # Check whether anyone won the bidding
+        # checks if anyone won the bidding
         if winner is None:
             print("No wagering phase.")
             return None
 
-        # Determine how many points the winner wants to wager
         if winner == player:
             while True:
                 try:
@@ -176,7 +169,23 @@ class Game:
 
                 except ValueError as error:
                     print(error)
+        else:
+            wager = cpu.place_wager(len(cards_on_table))
 
+        print(f"{winner.name} wagered {wager} points!")
+
+        # Reveal the cards
+        outcome = wagering.reveal_cards(cards_on_table, bid.current_bid)
+
+        print(f"Outcome: {outcome}")
+
+            #  the winner's score
+        points = wagering.resolve_wager(winner, wager, outcome)
+
+        print(f"{winner.name}'s score changed by {points} points.")
+        print(f"{winner.name}'s new score: {winner.score}")
+
+        return outcome
         
                 
 
