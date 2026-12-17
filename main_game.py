@@ -7,6 +7,8 @@ import scoring
 
 
 class Game:
+     #Primary Author: Sammy Joseph
+
     def __init__(self, players, current_round, current_bid, winning_score):
         self.players = players
         self.current_round = current_round
@@ -14,6 +16,8 @@ class Game:
         self.winning_score = winning_score
 
     def create_deck(self, player):
+     #Primary Author: Sammy Joseph
+
         player.hand = [
             card.Card("Safe", 1, flipped=False),
             card.Card("Safe", 1, flipped=False),
@@ -40,7 +44,7 @@ class Game:
 
         if wager <= 0:
             raise ValueError("Wager must be positive")
-
+        #Calls resolve_wager() to update the winning bidder's score based on the outcome
         wagering.resolve_wager(player, wager, outcome)
         return player.score
 
@@ -70,7 +74,9 @@ class Game:
         )
 
     # THE selecting phase during the game
+    #Primary Author: Sammy Joseph
     def selecting_phase(self, player, cpu):
+        #Creates an empty list to store the cards played during the round.
         cards_on_table = []
 
         continue_turn = True
@@ -104,13 +110,18 @@ class Game:
                     continue_turn = False
             else:
                 print("Please enter Y or N.")
-
+        #Creates a Bidding object using both players and the number of cards on the table.
         bid = bidding.Bidding([player, cpu], len(cards_on_table))
+        #Returns the cards on the table and the bidding object for use in the next phase.
         return cards_on_table, bid
 
     #the bidding phase during the game
+    #Primary Author: Sammy Joseph
     def bidding_phase(self, player, cpu, bid, cards_on_table):
+       # Continues running while the bidding phase is unfinished.
         while not bid.is_finished():
+            #Determines which player has the next turn using the next_player() method
+            #Checks whether the human player or CPU is currently supposed to act
             current_player = bid.next_player()
             if current_player is None:
                 break
@@ -119,6 +130,7 @@ class Game:
                 bid_active = input("Would you like to bid?: Y or N ")
                 if bid_active.upper() == "Y":
                     try:
+                       # If the human player bids, asks for an amount and submits it to the place_bid() method.
                         amount = int(input("How many safecards?"))
                         bid.place_bid(player, amount)
                         print(f"{player.name} bid {amount}")
@@ -151,8 +163,9 @@ class Game:
         else:
             print("Nobody placed a bid.")
             return None
+    #Primary Author: Sammy Joseph
     def wagering_phase(self, player, cpu, bid, cards_on_table, winner):
-
+        #Purpose: Manages the wagering phase, where the winning bidder chooses how many points to risk before the cards are revealed.
         # checks if anyone won the bidding
         if winner is None:
             print("No wagering phase.")
@@ -193,6 +206,7 @@ class Game:
 
 
 def main():
+    #Primary Author: Sammy Joseph
     player_name = input("Please type your name for the round: ")
     Player1 = Playerr.Player(player_name, 0, eliminated=False)
     CPUbro = Playerr.CPU("CPU1", 0, eliminated=False)
@@ -205,4 +219,6 @@ def main():
     game.wagering_phase(Player1, CPUbro, bid, cards_on_table, winner)
     game.check_winner()
 if __name__ == "__main__":
+    #Primary Author: Sammy Joseph
+
     main()

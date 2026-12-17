@@ -125,6 +125,9 @@ class CPU (Player):
             final_bid = bidding.place_bid(self, amount)
             print(f"Bid: {final_bid}")
             return True
+        
+        if self == bidding.high_bidder:
+            return True
 
         else:
             if self != bidding.high_bidder:
