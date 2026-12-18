@@ -1,0 +1,25 @@
+student_key,student_name,file,function,individual_claim,techniques,algorithm,commits,contribution_mode,notes
+C01-5,Sammy Joseph,main_game.py,create_deck,2,,no,456af27e7b9e618125f28cab51b9570879a3cbbd,individual,
+C01-5,Sammy Joseph,Playerr.py,select_card,,,no,bfc8162c3955ccd858a3bfd725fe8956727e34a8; 0355b831179cf74ce932c87df32f78857bb793f0; 98318430e7be6d7fd2c2250041e5ae92412230a7,individual,
+C01-5,Sammy Joseph,Playerr.py,remove_card,,,no,0355b831179cf74ce932c87df32f78857bb793f0; 222f19bf2b294c56d30926121562b84231641c88,individual,
+C01-5,Sammy Joseph,Playerr.py,cpu_decision,,,Yes,8f324d2b5b23744874e3aa128bfb9d26fbfaa165; ,individual,
+C01-4,Cindy Elias Reyes,main_game.py,distribute_card,1,,no,,individual,
+C01-4,Cindy Elias Reyes,main_game.py,place_wager,2,6,no,,individual,not merged
+C01-3,Patrick Conron,bidding.py,place_bid,1,3,no,https://github.com/sammyj12-svg/Final-Project-INST326/pull/2,individual,
+C01-3,Patrick Conron,main_game.py,place_wager,,,no,,individual,
+C01-3,Patrick Conron,main_game.py,place_bid,,,no,,individual,
+C01-3,Patrick Conron,wagering.py,resolve_wager        2        2        score and hand updates by wager outcome        https://github.com/sammyj12-svg/Final-Project-INST326/pull/3 ; https://github.com/sammyj12-svg/Final-Project-INST326/pull/7,2,2,no,https://github.com/sammyj12-svg/Final-Project-INST326/pull/3 ; https://github.com/sammyj12-svg/Final-Project-INST326/pull/7,individual,
+S4,Thomas Chu,main_game.py,Game.calculate_score,1,,no,,individual,
+S4,Thomas Chu,main_game.py,Game.check_winner,2,8,no,,individual,Creates instances of the custom Card class and stores them in the hand attribute of a Player object. This demonstrates composition because a Player object contains Card objects.
+C01-5,Sammy Joseph,main_game.py,selecting_phase,,11,no,1e145485f8347bd4c20954e2e0ddebb7acebb286; ca843fb232a6dfca5f64ff10dd2b8c85f182309c,individual,
+C01-5,Sammy Joseph,main_game.py,bidding_phase,,,no,181b2a965c739055dce4db7634fc08e86e840178,individual,
+C01-5,Sammy Joseph,main_game.py,wagering_phase,,,no,b76dfc5d07d76886ee55bdede8088c1010c3d075; f1b6a5db7d36f2bea7433671e05d0881687e306a,individual,
+C01-5,Sammy Joseph,main_game.py,main,,,no,9734c060357414556266f5906f9dbe28607ab412; b76dfc5d07d76886ee55bdede8088c1010c3d075,individual,
+C01-5,Sammy Joseph,Playerr.py,CPU_bidding_decision,1,,Yes,8f324d2b5b23744874e3aa128bfb9d26fbfaa165,individual,
+C01-5,Sammy Joseph,Playerr.py,Player.__str__,,14,no,41e76600c996bebdcc73a07d54177c32d3506fa9,individual,
+C01-5,Sammy Joseph,Playerr.py,CPU.__init__,,10,no,456af27e7b9e618125f28cab51b9570879a3cbbd,individual,"Calls super().__init__(name, score, eliminated) to invoke the parent Player class's constructor, inheriting its initialization of player attributes."
+C01-5,Sammy Joseph,card.py,Card.__repr,,,no,98318430e7be6d7fd2c2250041e5ae92412230a7,individual,
+C01-5,Sammy Joseph,card.py,neg_card,,,no,98318430e7be6d7fd2c2250041e5ae92412230a7,individual,
+C01-5,Sammy Joseph,card.py,double_card,,,no,98318430e7be6d7fd2c2250041e5ae92412230a7,individual,
+C01-5,Sammy Joseph,card.py,safe_card,,,no,98318430e7be6d7fd2c2250041e5ae92412230a7,individual,
+C01-5,Sammy Joseph,card.py,flip_card,,,no,0355b831179cf74ce932c87df32f78857bb793f0,individual,
