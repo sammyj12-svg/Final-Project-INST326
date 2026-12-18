@@ -181,4 +181,4 @@ https://www.skull-and-roses.com/pdf/Skull_rules_Us.pdf
 Our game was inspired by the rulebook used in the original Skull & Roses game. This source helped us understand the mechanics we use in our game like original card placement, bidding, card revealing. We used these mechanics by introducing point system and different card types. We also introduced a CPU playing against Player. 
 
 ## Group Contributions
-[https://github.com/sammyj12-svg/Final-Project-INST326/blob/05649d4ac34861dc661a5aec98ea8455f1d31a68/contributions%20-%20Sheet1.csv]()
+https://github.com/sammyj12-svg/Final-Project-INST326/blob/main/contributions%20-%20Sheet1.csv
